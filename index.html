@@ -1,275 +1,185 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mortismint</title>
-    <meta name="description" content="mortismint — speedrunner, frenchcore producer, dev." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg: #0d0d11;
-        --text: #ececf0;
-        --muted: #82828e;
-        --faint: #4a4a56;
-        --line: rgba(255, 255, 255, 0.07);
-        --line-strong: rgba(255, 255, 255, 0.13);
-        --accent: #8fe0cf;
-        --accent-dim: rgba(143, 224, 207, 0.14);
-      }
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="mortismint — speedrunner, frenchcore producer, dev."
+        />
+        <meta name="theme-color" content="#09090b" />
+        <title>mortismint</title>
+        <link rel="stylesheet" href="src/style.css" />
+    </head>
+    <body>
+        <div id="boot-screen" class="boot-screen" hidden>
+            <div>
+                <p>mortis@home:~$ ./boot.sh</p>
+                <pre id="boot-log"></pre>
+                <button id="skip-boot">Skip [ESC]</button>
+            </div>
+        </div>
+        <main class="terminal" data-boot-step>
+            <p class="prompt">
+                <span class="prompt-user">mortis</span>:~$
+                <span class="command">profile</span>
+            </p>
 
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
+            <header class="profile" data-boot-step>
+                <img
+                    class="avatar"
+                    src="src/avatar.jpg"
+                    alt="mortismint profile picture"
+                    width="104"
+                    height="104"
+                />
+                <div>
+                    <h1>mortis<span>mint</span></h1>
+                    <p class="tagline">
+                        speedrunner · frenchcore producer · dev
+                    </p>
+                    <p class="intro">
+                        Not much here yet — for now this is just a place to find
+                        my links and a few things I've built.
+                    </p>
+                    <p class="clock">local time: <time id="clock"></time></p>
+                </div>
+            </header>
 
-      html {
-        scroll-behavior: smooth;
-      }
+            <p class="prompt">
+                <span class="prompt-user">mortis</span>:~$
+                <span class="command">ls -R</span>
+            </p>
+            <nav
+                class="directories"
+                aria-label="Socials and projects"
+                data-boot-step
+            >
+                <section class="directory" data-boot-step>
+                    <h2>socials<span>/</span></h2>
+                    <ul>
+                        <li>
+                            <a href="https://github.com/mortismint">
+                                <span
+                                    >GitHub
+                                    <span class="arrow" aria-hidden="true"
+                                        >↗</span
+                                    ></span
+                                >
+                                <span class="link-meta">@mortismint</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://twitter.com/mortisdg">
+                                <span
+                                    >Twitter
+                                    <span class="arrow" aria-hidden="true"
+                                        >↗</span
+                                    ></span
+                                >
+                                <span class="link-meta">@mortisdg</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.youtube.com/@mortismint">
+                                <span
+                                    >YouTube
+                                    <span class="arrow" aria-hidden="true"
+                                        >↗</span
+                                    ></span
+                                >
+                                <span class="link-meta">@mortismint</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.twitch.tv/mortismint">
+                                <span
+                                    >Twitch
+                                    <span class="arrow" aria-hidden="true"
+                                        >↗</span
+                                    ></span
+                                >
+                                <span class="link-meta">@mortismint</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://soundcloud.com/mortismint">
+                                <span
+                                    >SoundCloud
+                                    <span class="arrow" aria-hidden="true"
+                                        >↗</span
+                                    ></span
+                                >
+                                <span class="link-meta">@mortismint</span>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+                <section class="directory">
+                    <h2>projects<span>/</span></h2>
+                    <ul>
+                        <li>
+                            <a href="../subpages/Games/index.html">
+                                <span
+                                    >Game List
+                                    <span class="arrow" aria-hidden="true"
+                                        >→</span
+                                    ></span
+                                >
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../subpages/Livesplit/index.html">
+                                <span
+                                    >LSS Calculator
+                                    <span class="arrow" aria-hidden="true"
+                                        >→</span
+                                    ></span
+                                >
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../subpages/Music/index.html">
+                                <span
+                                    >Upload Guidelines
+                                    <span class="arrow" aria-hidden="true"
+                                        >→</span
+                                    ></span
+                                >
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../subpages/Mintathon/index.html">
+                                <span
+                                    >Mintathon
+                                    <span class="arrow" aria-hidden="true"
+                                        >→</span
+                                    ></span
+                                >
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../subpages/MusicArchive/index.html">
+                                <span
+                                    >Music Archive
+                                    <span class="arrow" aria-hidden="true"
+                                        >→</span
+                                    ></span
+                                >
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+            </nav>
 
-      body {
-        background: var(--bg);
-        color: var(--text);
-        font-family: "Inter", system-ui, sans-serif;
-        line-height: 1.5;
-        -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeLegibility;
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-      }
-
-      .page {
-        width: 100%;
-        max-width: 480px;
-        padding: clamp(48px, 12vh, 120px) 28px 96px;
-      }
-
-      /* ── Header ── */
-      .avatar {
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        border: 1px solid var(--line-strong);
-        display: block;
-        margin-bottom: 26px;
-      }
-
-      h1 {
-        font-size: 1.6rem;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        margin-bottom: 8px;
-      }
-
-      h1 span {
-        color: var(--accent);
-      }
-
-      .tagline {
-        font-family: "DM Mono", monospace;
-        font-size: 0.78rem;
-        letter-spacing: 0.02em;
-        color: var(--muted);
-      }
-
-      .intro {
-        font-size: 0.92rem;
-        color: var(--muted);
-        margin-top: 22px;
-        max-width: 42ch;
-      }
-
-      /* ── Section ── */
-      section {
-        margin-top: 44px;
-      }
-
-      .section-label {
-        font-family: "DM Mono", monospace;
-        font-size: 0.68rem;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        color: var(--faint);
-        margin-bottom: 6px;
-      }
-
-      /* ── Link rows ── */
-      .rows {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 14px 4px;
-        border-bottom: 1px solid var(--line);
-        text-decoration: none;
-        color: var(--text);
-        transition: color 0.18s ease, padding-left 0.2s ease;
-      }
-
-      .row-name {
-        font-size: 0.98rem;
-        font-weight: 500;
-      }
-
-      .row-meta {
-        font-family: "DM Mono", monospace;
-        font-size: 0.72rem;
-        color: var(--faint);
-        transition: color 0.18s ease;
-      }
-
-      .row-arrow {
-        font-family: "DM Mono", monospace;
-        color: var(--faint);
-        transition: color 0.18s ease, transform 0.2s ease;
-        margin-left: 14px;
-      }
-
-      .row:hover {
-        color: var(--accent);
-        padding-left: 10px;
-      }
-
-      .row:hover .row-arrow {
-        color: var(--accent);
-        transform: translate(2px, -2px);
-      }
-
-      .row:hover .row-meta {
-        color: var(--muted);
-      }
-
-      .row:focus-visible {
-        outline: none;
-        color: var(--accent);
-        padding-left: 10px;
-        background: var(--accent-dim);
-        border-radius: 6px;
-      }
-
-      /* ── Footer ── */
-      footer {
-        margin-top: 56px;
-        font-family: "DM Mono", monospace;
-        font-size: 0.7rem;
-        letter-spacing: 0.06em;
-        color: var(--faint);
-      }
-
-      /* ── Entrance ── */
-      .page > * {
-        opacity: 0;
-        transform: translateY(8px);
-        animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      }
-      .page > *:nth-child(1) { animation-delay: 0.02s; }
-      .page > *:nth-child(2) { animation-delay: 0.08s; }
-      .page > *:nth-child(3) { animation-delay: 0.14s; }
-      .page > *:nth-child(4) { animation-delay: 0.20s; }
-      .page > *:nth-child(5) { animation-delay: 0.26s; }
-
-      @keyframes rise {
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .page > * {
-          animation: none;
-          opacity: 1;
-          transform: none;
-        }
-        .row,
-        .row-arrow {
-          transition: none;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main class="page">
-      <img class="avatar" src="src/avatar.jpg" alt="mortismint" />
-
-      <header>
-        <h1>mortis<span>mint</span></h1>
-        <p class="tagline">speedrunner · frenchcore producer · dev</p>
-      </header>
-
-      <p class="intro">
-        Not much here yet — for now this is just a place to find my links and a
-        few things I've built.
-      </p>
-
-      <section>
-        <p class="section-label">socials</p>
-        <nav class="rows">
-          <a class="row" href="https://github.com/mortismint">
-            <span class="row-name">GitHub</span>
-            <span><span class="row-meta">@mortismint</span><span class="row-arrow">↗</span></span>
-          </a>
-          <a class="row" href="https://twitter.com/mortisdg">
-            <span class="row-name">Twitter</span>
-            <span><span class="row-meta">@mortisdg</span><span class="row-arrow">↗</span></span>
-          </a>
-          <a class="row" href="https://www.youtube.com/@mortismint">
-            <span class="row-name">YouTube</span>
-            <span><span class="row-meta">@mortismint</span><span class="row-arrow">↗</span></span>
-          </a>
-          <a class="row" href="https://www.twitch.tv/mortismint">
-            <span class="row-name">Twitch</span>
-            <span><span class="row-meta">@mortismint</span><span class="row-arrow">↗</span></span>
-          </a>
-          <a class="row" href="https://soundcloud.com/mortismint">
-            <span class="row-name">SoundCloud</span>
-            <span><span class="row-meta">@mortismint</span><span class="row-arrow">↗</span></span>
-          </a>
-        </nav>
-      </section>
-
-      <section>
-        <p class="section-label">projects</p>
-        <nav class="rows">
-          <a class="row" href="../subpages/Games/index.html">
-            <span class="row-name">Game List</span>
-            <span class="row-arrow">→</span>
-          </a>
-          <a class="row" href="../subpages/Livesplit/index.html">
-            <span class="row-name">LSS Calculator</span>
-            <span class="row-arrow">→</span>
-          </a>
-          <a class="row" href="../subpages/Music/index.html">
-            <span class="row-name">Upload Guidelines</span>
-            <span class="row-arrow">→</span>
-          </a>
-          <a class="row" href="../subpages/Mintathon/index.html">
-            <span class="row-name">Mintathon</span>
-            <span class="row-arrow">→</span>
-          </a>
-          <a class="row" href="../subpages/MusicArchive/index.html">
-            <span class="row-name">Music Archive</span>
-            <span class="row-arrow">→</span>
-          </a>
-        </nav>
-      </section>
-
-      <footer>© 2026 mortismint</footer>
-    </main>
-
-    <script src="src/script.js"></script>
-  </body>
+            <footer class="footer" data-boot-step>
+                <p class="prompt">
+                    <span class="prompt-user">mortis</span>:~$
+                    <span class="cursor" aria-hidden="true"></span>
+                </p>
+                <span>© 2026 mortismint</span>
+            </footer>
+        </main>
+        <script type="module" src="dist/main.js"></script>
+    </body>
 </html>
