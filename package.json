@@ -1,0 +1,24 @@
+{
+  "name": "mortismint.github.io",
+  "version": "1.0.0",
+  "description": "Website that now actually has a use",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mortismint/mortismint.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/mortismint/mortismint.github.io/issues"
+  },
+  "homepage": "https://github.com/mortismint/mortismint.github.io#readme",
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}
